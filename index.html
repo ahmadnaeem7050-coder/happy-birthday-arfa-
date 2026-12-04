@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Arfa!</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { plum: "#3B1E36" } } } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF9F5;
+      color: #3B1E36;
+      overflow-x: hidden;
+    }
+    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-script { font-family: 'Dancing Script', cursive; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    }
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .flame { animation: flicker 0.9s ease-in-out infinite alternate; transform-origin: bottom center; }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(251, 182, 206, 0.6);
+      box-shadow: 0 10px 26px -10px rgba(214, 51, 108, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 border-b border-pink-100">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#hero" class="font-serif-display font-bold text-pink-700 text-base sm:text-lg whitespace-nowrap">
+        ✨ Arfa's Birthday
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="musicToggleBtn" type="button"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 cursor-pointer">
+          🎵 <span id="musicLabel">Play Song</span>
+        </button>
+        <button id="openCustomizeBtn" type="button"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm cursor-pointer">
+          🪄 Personalize
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="max-w-4xl mx-auto px-4 pt-6 pb-10">
+    <div class="relative rounded-3xl overflow-hidden shadow-xl border border-pink-200 bg-gradient-to-br from-rose-200 via-pink-100 to-purple-200 p-8 sm:p-14 text-center">
+      <span id="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/90 text-pink-700 text-xs sm:text-sm font-semibold uppercase tracking-wide shadow-sm mb-4">
+        👑 Celebrating Our Queen Arfa
+      </span>
+      <h1 class="font-serif-display text-4xl sm:text-6xl font-bold text-plum leading-tight">
+        Happy Birthday, <span id="heroName" class="font-script text-rose-600 text-5xl sm:text-7xl block sm:inline">Arfa</span>!
+      </h1>
+      <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-plum/80 font-medium">
+        Wishing you a year overflowing with soft mornings, spontaneous laughter, dreamy adventures, and everything that makes your heart smile.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button id="confettiBtn" type="button"
+          class="px-6 py-3 rounded-full bg-white text-pink-700 font-semibold text-sm sm:text-base shadow-md hover:bg-pink-50 active:scale-95 transition-transform cursor-pointer">
+          🎉 Shower Confetti!
+        </button>
+        <button id="heroSongBtn" type="button"
+          class="px-6 py-3 rounded-full bg-rose-600 text-white font-semibold text-sm sm:text-base shadow-md hover:bg-rose-700 active:scale-95 transition-transform cursor-pointer">
+          🎶 <span id="heroSongLabel">Play Birthday Melody</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cake & Candles -->
+  <section id="cake-section" class="max-w-4xl mx-auto px-4 py-6">
+    <div class="soft-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="flex flex-col items-center">
+        <div class="relative w-full max-w-xs rounded-3xl bg-amber-50/70 border border-pink-100 p-6 flex flex-col items-center">
+          <!-- Interactive Candles -->
+          <div id="candlesContainer" class="flex items-end justify-center gap-3 mb-1 z-10"></div>
+          <!-- Cute SVG Cake -->
+          <svg viewBox="0 0 220 150" class="w-52 h-auto drop-shadow-sm" aria-label="Birthday Cake">
+            <ellipse cx="110" cy="138" rx="95" ry="10" fill="#FBCFE8"/>
+            <rect x="35" y="75" width="150" height="60" rx="14" fill="#F9A8D4"/>
+            <path d="M35 88 Q55 104 75 88 T115 88 T155 88 T185 88 L185 75 Q185 65 170 65 L50 65 Q35 65 35 75 Z" fill="#FFFDF9"/>
+            <rect x="55" y="25" width="110" height="45" rx="12" fill="#FDE68A"/>
+            <path d="M55 38 Q70 52 85 38 T115 38 T145 38 T165 38 L165 25 Q165 16 152 16 L68 16 Q55 16 55 25 Z" fill="#FFFDF9"/>
+            <circle cx="80" cy="22" r="5" fill="#F43F5E"/>
+            <circle cx="110" cy="20" r="5" fill="#F43F5E"/>
+            <circle cx="140" cy="22" r="5" fill="#F43F5E"/>
+            <circle cx="70" cy="112" r="4" fill="#FFFDF9"/>
+            <circle cx="110" cy="112" r="4" fill="#FFFDF9"/>
+            <circle cx="150" cy="112" r="4" fill="#FFFDF9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="text-center md:text-left">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">
+          ✨ Birthday Ritual
+        </span>
+        <h2 class="mt-3 font-serif-display text-3xl font-bold text-plum">
+          Make a Wish, <span id="cakeName" class="text-rose-600">Arfa</span>!
+        </h2>
+        <p class="mt-2 text-sm text-plum/75">
+          Tap each candle flame to blow them out, or press the button below to blow them all out and lock in your birthday wish!
+        </p>
+        <div class="mt-4 p-4 rounded-2xl bg-pink-50 border border-pink-200">
+          <p id="wishStatusText" class="text-sm font-medium text-pink-800"></p>
+        </div>
+        <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-3">
+          <button id="blowAllBtn" type="button"
+            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-sm shadow-md cursor-pointer">
+            🌬️ Blow Out All
+          </button>
+          <button id="relightBtn" type="button"
+            class="px-5 py-2.5 rounded-full bg-white text-pink-700 border border-pink-200 font-semibold text-sm cursor-pointer">
+            🔥 Relight
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Box & Vouchers -->
+  <section id="gift-section" class="max-w-4xl mx-auto px-4 py-6">
+    <div class="soft-card rounded-3xl p-6 sm:p-10 text-center">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full">
+        🎁 Unwrap Your Surprise
+      </span>
+      <h2 class="mt-2 font-serif-display text-3xl font-bold text-plum">A Gift Box Just For You</h2>
+
+      <div id="giftClosedView" class="mt-6 flex flex-col items-center">
+        <button id="openGiftBtn" type="button" class="group p-6 rounded-3xl bg-pink-50/70 border-2 border-pink-200 hover:shadow-lg transition-shadow cursor-pointer">
+          <svg viewBox="0 0 180 150" class="w-40 h-auto mx-auto animate-float" aria-label="Birthday Gift">
+            <rect x="30" y="55" width="120" height="80" rx="10" fill="#FBCFE8"/>
+            <rect x="22" y="40" width="136" height="22" rx="6" fill="#F472B6"/>
+            <rect x="80" y="40" width="20" height="95" fill="#FDE68A"/>
+            <path d="M90 40 C65 10, 45 35, 90 40 C135 35, 115 10, 90 40 Z" fill="#FBBF24"/>
+          </svg>
+          <span class="mt-4 inline-block px-5 py-2 rounded-full bg-rose-500 text-white font-semibold text-sm shadow">
+            ✨ Tap to Unwrap Gift
+          </span>
+        </button>
+      </div>
+
+      <div id="giftOpenedView" class="hidden mt-6 text-left">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="font-serif-display text-xl font-bold text-pink-800">Arfa's Treat Vouchers</h3>
+          <button id="rewrapGiftBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-pink-700 border border-pink-200 cursor-pointer">
+            Wrap Again
+          </button>
+        </div>
+        <div id="vouchersGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secret Letter -->
+  <section id="letter-section" class="max-w-4xl mx-auto px-4 py-6">
+    <div class="soft-card rounded-3xl p-6 sm:p-10 text-center">
+      <div id="envelopeClosed">
+        <div class="mx-auto w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-3xl mb-3 animate-float">💌</div>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-plum">A Secret Birthday Note</h2>
+        <p class="mt-2 text-sm text-plum/75">Tap below to open your birthday letter.</p>
+        <button id="openLetterBtn" type="button"
+          class="mt-5 px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm shadow-md cursor-pointer">
+          💖 Open Envelope
+        </button>
+      </div>
+
+      <div id="envelopeOpened" class="hidden text-left max-w-2xl mx-auto">
+        <div class="bg-[#FFFDF9] border border-pink-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
+            <span class="font-script text-2xl text-rose-600">Dearest <span id="letterName">Arfa</span>,</span>
+            <span class="text-xs font-medium text-pink-500 uppercase">Birthday Edition</span>
+          </div>
+          <p id="letterBody" class="text-sm sm:text-base text-plum/90 leading-relaxed whitespace-pre-line"></p>
+          <div class="mt-6 pt-4 border-t border-pink-100 flex items-center justify-between">
+            <span class="font-script text-xl text-rose-600">With love &amp; sparkles ✨</span>
+            <button id="closeLetterBtn" type="button" class="text-xs font-semibold text-pink-600 underline cursor-pointer">Fold Letter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pop Balloons -->
+  <section id="balloons-section" class="max-w-4xl mx-auto px-4 py-6">
+    <div class="soft-card rounded-3xl p-6 sm:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-plum">🎈 Pop a Balloon for a Compliment</h2>
+        <button id="refillBalloonsBtn" type="button"
+          class="px-4 py-2 rounded-full bg-pink-50 border border-pink-200 text-pink-700 text-xs font-semibold cursor-pointer">
+          Refill Balloons
+        </button>
+      </div>
+      <div id="balloonsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Wish Wall -->
+  <section id="wishes-section" class="max-w-4xl mx-auto px-4 py-6 pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <form id="wishForm" class="soft-card rounded-3xl p-6 space-y-3">
+        <h3 class="font-serif-display text-xl font-bold text-plum">📌 Pin a Wish</h3>
+        <input id="wishAuthor" type="text" required maxlength="35" placeholder="Your Name"
+          class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        <select id="wishSticker" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm">
+          <option value="🎀">🎀 Satin Bow</option>
+          <option value="🍓">🍓 Sweet Berry</option>
+          <option value="🌸">🌸 Blossom</option>
+          <option value="🦋">🦋 Butterfly</option>
+          <option value="✨">✨ Sparkles</option>
+        </select>
+        <textarea id="wishText" required rows="3" maxlength="200" placeholder="Write something sweet for Arfa..."
+          class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+        <button type="submit"
+          class="w-full py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-sm shadow cursor-pointer">
+          Pin to Board
+        </button>
+      </form>
+      <div id="wishesGrid" class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <footer class="border-t border-pink-100 bg-white/80 py-6 text-center text-xs text-plum/65">
+    Made with love &amp; sparkles for <span id="footerName" class="font-semibold text-pink-700">Arfa</span> ✨
+  </footer>
+
+  <!-- Personalize Modal -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/45 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-100 relative">
+      <button id="closeCustomizeBtn" type="button" aria-label="Close"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pink-50 text-pink-700 font-bold cursor-pointer">✕</button>
+      <h3 class="font-serif-display text-2xl font-bold text-plum">Personalize Page</h3>
+      <form id="customizeForm" class="mt-4 space-y-3">
+        <input id="inputName" type="text" maxlength="30" placeholder="Birthday Girl's Name"
+          class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        <input id="inputBadge" type="text" maxlength="40" placeholder="Top Banner"
+          class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        <textarea id="inputNote" rows="4" maxlength="500" placeholder="Custom Love Note"
+          class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm resize-none"></textarea>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-rose-500 text-white font-semibold text-sm cursor-pointer">Save</button>
+          <button id="resetCustomizeBtn" type="button" class="px-4 py-2.5 rounded-full bg-pink-50 text-pink-700 font-semibold text-sm cursor-pointer">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div class="px-5 py-2.5 rounded-full bg-plum text-white text-xs sm:text-sm font-medium shadow-xl">
+      ✨ <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "arfa_birthday_lite_v1";
+      const DEFAULT_STATE = {
+        name: "Arfa",
+        badge: "👑 Celebrating Our Queen Arfa",
+        note: "Happy Birthday, Arfa! Today is a celebration of your warmth, your grace, and every little detail that makes you so wonderfully you.\n\nMay this new chapter bring you calm, cozy mornings, exciting new dreams, people who cherish you deeply, and countless moments that make you smile from ear to ear!",
+        candles: [true, true, true, true, true],
+        giftOpen: false,
+        claimedVouchers: [],
+        letterOpen: false,
+        poppedBalloons: [],
+        wishes: [
+          { id: "w1", author: "Your Bestie", sticker: "🎀", text: "Happy Birthday Arfa! Wishing you endless iced lattes and the happiest year ahead!" },
+          { id: "w2", author: "Forever Fan", sticker: "🌸", text: "You make every room brighter just by being in it, Arfa. Shine on, Queen!" }
+        ]
+      };
+      const VOUCHERS = [
+        { id: "v1", title: "Iced Coffee & Pastry Date", desc: "One cozy cafe date with your favorite sweet treat on me.", emoji: "🥐" },
+        { id: "v2", title: "Pamper & Self-Care Night", desc: "Face masks, candles, and zero chores — pure relaxation.", emoji: "🫧" },
+        { id: "v3", title: "Movie & Dessert Marathon", desc: "You pick every movie and every snack!", emoji: "🍓" }
+      ];
+      const COMPLIMENTS = [
+        { id: "b1", color: "from-pink-300 to-rose-400", text: "Arfa, your smile instantly makes everyone feel at home." },
+        { id: "b2", color: "from-purple-300 to-fuchsia-400", text: "You have the prettiest energy and the kindest heart." },
+        { id: "b3", color: "from-amber-200 to-rose-300", text: "Your style and grace are effortlessly inspiring." },
+        { id: "b4", color: "from-rose-300 to-pink-500", text: "You deserve every soft, magical thing life has to offer." },
+        { id: "b5", color: "from-fuchsia-200 to-purple-400", text: "Your laugh is literally the best sound in the room." },
+        { id: "b6", color: "from-pink-200 to-amber-300", text: "The world is genuinely sweeter with Arfa in it!" }
+      ];
+
+      let state = loadState();
+      let audioCtx = null, masterGain = null, isPlaying = false, musicTimer = null, toastTimer = null;
+
+      function loadState() {
+        try {
+          const s = localStorage.getItem(STORAGE_KEY);
+          if (s) return { ...DEFAULT_STATE, ...JSON.parse(s) };
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function esc(str) {
+        return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toastText").textContent = msg;
+        t.classList.remove("opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add("opacity-0"), 2300);
+      }
+      function burst(n = 45) {
+        if (typeof confetti === "function") {
+          confetti({ particleCount: n, spread: 70, origin: { y: 0.65 }, colors: ["#FF7EB6","#FFB3D1","#D8B4FE","#FDE68A"] });
+        }
+      }
+
+      // Polyphonic Web Audio Birthday Song
+      function ensureAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.75;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+      function playNote(freq, dur, t) {
+        if (!audioCtx) return;
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain(), g2 = audioCtx.createGain();
+        o1.type = "triangle"; o1.frequency.setValueAtTime(freq, t);
+        o2.type = "sine"; o2.frequency.setValueAtTime(freq * 2, t);
+        g2.gain.setValueAtTime(0.2, t); g2.gain.exponentialRampToValueAtTime(0.001, t + Math.min(dur * 0.7, 0.4));
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.24, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.35);
+        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(masterGain);
+        o1.start(t); o2.start(t); o1.stop(t + dur + 0.4); o2.stop(t + dur + 0.4);
+      }
+      function playChord(freqs, dur, t) {
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain(), st = t + i * 0.035;
+          o.type = "sine"; o.frequency.setValueAtTime(f, st);
+          g.gain.setValueAtTime(0.001, st); g.gain.linearRampToValueAtTime(0.06, st + 0.04); g.gain.exponentialRampToValueAtTime(0.001, st + dur + 0.4);
+          o.connect(g); g.connect(masterGain); o.start(st); o.stop(st + dur + 0.45);
+        });
+      }
+      function toggleMusic() {
+        if (isPlaying) {
+          isPlaying = false; clearTimeout(musicTimer);
+          document.getElementById("musicLabel").textContent = "Play Song";
+          document.getElementById("heroSongLabel").textContent = "Play Birthday Melody";
+          return;
+        }
+        try {
+          ensureAudio();
+          isPlaying = true;
+          document.getElementById("musicLabel").textContent = "Pause Song";
+          document.getElementById("heroSongLabel").textContent = "Pause Birthday Melody";
+          const F3=174.61,A3=220,Bb3=233.08,C4=261.63,D4=293.66,E4=329.63,F4=349.23,G4=392,A4=440,Bb4=466.16,C5=523.25;
+          const score = [
+            [C4,.34,null],[C4,.22,null],[D4,.52,[F3,A3,C4]],[C4,.52,null],[F4,.52,[F3,A3,C4]],[E4,.96,[C4,E4,G4]],
+            [C4,.34,null],[C4,.22,null],[D4,.52,[C4,E4,G4]],[C4,.52,null],[G4,.52,[C4,E4,G4]],[F4,.96,[F3,A3,C4]],
+            [C4,.34,null],[C4,.22,null],[C5,.56,[F3,A3,C4,F4]],[A4,.52,null],[F4,.52,[Bb3,D4,F4]],[E4,.52,null],[D4,.88,[Bb3,D4,F4]],
+            [Bb4,.34,null],[Bb4,.22,null],[A4,.52,[F3,A3,C4]],[F4,.52,[C4,E4,G4]],[G4,.52,[C4,E4,Bb4]],[F4,1.25,[F3,A3,C4,F4]]
+          ];
+          const loop = () => {
+            if (!isPlaying) return;
+            let c = audioCtx.currentTime + 0.05;
+            score.forEach(([f, d, ch]) => { playNote(f, d, c); if (ch) playChord(ch, d * 1.4, c); c += d; });
+            musicTimer = setTimeout(loop, score.reduce((a, b) => a + b[1], 0) * 1000 + 500);
+          };
+          loop();
+          showToast("Playing Happy Birthday ♪");
+        } catch (e) { showToast("Tap again for audio"); }
+      }
+
+      function renderPersonal() {
+        const n = state.name || "Arfa";
+        document.getElementById("heroName").textContent = n;
+        document.getElementById("cakeName").textContent = n;
+        document.getElementById("footerName").textContent = n;
+        document.getElementById("letterName").textContent = n;
+        document.getElementById("heroBadge").textContent = state.badge || `👑 Celebrating ${n}`;
+        document.getElementById("letterBody").textContent = state.note || DEFAULT_STATE.note;
+        document.title = `Happy Birthday, ${n}!`;
+      }
+      function renderCandles() {
+        const box = document.getElementById("candlesContainer");
+        box.innerHTML = "";
+        let lit = 0;
+        state.candles.forEach((on, i) => {
+          if (on) lit++;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "flex flex-col items-center cursor-pointer";
+          b.innerHTML = `<span class="w-3.5 h-5 flex items-center justify-center ${on ? "opacity-100" : "opacity-0"}"><span class="flame block w-2.5 h-3.5 rounded-full bg-gradient-to-t from-orange-400 to-yellow-200"></span></span><span class="w-2.5 h-7 rounded-t-sm bg-gradient-to-b from-pink-200 to-rose-400 border border-white"></span>`;
+          b.addEventListener("click", () => {
+            state.candles[i] = !state.candles[i];
+            saveState(); renderCandles();
+            if (state.candles.every(x => !x)) { burst(55); showToast(`Wish made, ${state.name}! ✨`); }
+          });
+          box.appendChild(b);
+        });
+        document.getElementById("wishStatusText").textContent = lit === 0
+          ? `All candles blown out! May every wish come true, ${state.name}!`
+          : `${lit} of 5 candles glowing bright. Tap them or press Blow Out All!`;
+      }
+      function renderGift() {
+        const c = document.getElementById("giftClosedView"), o = document.getElementById("giftOpenedView"), g = document.getElementById("vouchersGrid");
+        if (!state.giftOpen) { c.classList.remove("hidden"); o.classList.add("hidden"); return; }
+        c.classList.add("hidden"); o.classList.remove("hidden"); g.innerHTML = "";
+        VOUCHERS.forEach(v => {
+          const cl = state.claimedVouchers.includes(v.id);
+          const d = document.createElement("div");
+          d.className = `rounded-2xl p-5 bg-pink-50/70 border ${cl ? "border-rose-400 ring-2 ring-rose-200" : "border-pink-200"} flex flex-col justify-between`;
+          d.innerHTML = `<div><div class="text-3xl mb-2">${v.emoji}</div><h4 class="font-serif-display font-bold text-plum">${esc(v.title)}</h4><p class="mt-1 text-xs text-plum/75">${esc(v.desc)}</p></div><button type="button" class="mt-4 w-full py-2 rounded-full text-xs font-semibold cursor-pointer ${cl ? "bg-rose-500 text-white" : "bg-white text-pink-700 border border-pink-200"}">${cl ? "✓ Claimed!" : "Claim Treat"}</button>`;
+          d.querySelector("button").addEventListener("click", () => {
+            state.claimedVouchers = cl ? state.claimedVouchers.filter(x => x !== v.id) : [...state.claimedVouchers, v.id];
+            if (!cl) { burst(35); showToast(`Claimed: ${v.title}`); }
+            saveState(); renderGift();
+          });
+          g.appendChild(d);
+        });
+      }
+      function renderLetter() {
+        document.getElementById("envelopeClosed").classList.toggle("hidden", state.letterOpen);
+        document.getElementById("envelopeOpened").classList.toggle("hidden", !state.letterOpen);
+      }
+      function renderBalloons() {
+        const g = document.getElementById("balloonsGrid"); g.innerHTML = "";
+        COMPLIMENTS.forEach(b => {
+          const pop = state.poppedBalloons.includes(b.id);
+          const cell = document.createElement("div");
+          if (pop) {
+            cell.className = "rounded-2xl p-4 bg-pink-50 border border-pink-200 flex items-center justify-center text-center min-h-[115px]";
+            cell.innerHTML = `<p class="text-xs sm:text-sm font-medium text-plum">💖 ${esc(b.text)}</p>`;
+          } else {
+            cell.className = "flex items-center justify-center min-h-[115px]";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `relative w-20 h-24 rounded-full bg-gradient-to-br ${b.color} shadow-md text-white font-semibold text-xs cursor-pointer`;
+            btn.innerHTML = `Tap Me<span class="absolute -bottom-3 left-1/2 w-0.5 h-4 bg-pink-300"></span>`;
+            btn.addEventListener("click", () => { state.poppedBalloons.push(b.id); saveState(); renderBalloons(); });
+            cell.appendChild(btn);
+          }
+          g.appendChild(cell);
+        });
+      }
+      function renderWishes() {
+        const g = document.getElementById("wishesGrid"); g.innerHTML = "";
+        state.wishes.forEach(w => {
+          const d = document.createElement("div");
+          d.className = "soft-card rounded-2xl p-4 flex flex-col gap-2";
+          d.innerHTML = `<div class="flex justify-between items-center"><span class="text-xl">${w.sticker}</span><span class="text-xs font-semibold text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-full">${esc(w.author)}</span></div><p class="text-sm text-plum/90">${esc(w.text)}</p>`;
+          g.appendChild(d);
+        });
+      }
+
+      document.getElementById("confettiBtn").addEventListener("click", () => burst(60));
+      document.getElementById("musicToggleBtn").addEventListener("click", toggleMusic);
+      document.getElementById("heroSongBtn").addEventListener("click", toggleMusic);
+      document.getElementById("blowAllBtn").addEventListener("click", () => { state.candles = [false,false,false,false,false]; saveState(); renderCandles(); burst(60); showToast(`Happy Birthday, ${state.name}!`); });
+      document.getElementById("relightBtn").addEventListener("click", () => { state.candles = [true,true,true,true,true]; saveState(); renderCandles(); });
+      document.getElementById("openGiftBtn").addEventListener("click", () => { state.giftOpen = true; saveState(); renderGift(); burst(45); });
+      document.getElementById("rewrapGiftBtn").addEventListener("click", () => { state.giftOpen = false; saveState(); renderGift(); });
+      document.getElementById("openLetterBtn").addEventListener("click", () => { state.letterOpen = true; saveState(); renderLetter(); });
+      document.getElementById("closeLetterBtn").addEventListener("click", () => { state.letterOpen = false; saveState(); renderLetter(); });
+      document.getElementById("refillBalloonsBtn").addEventListener("click", () => { state.poppedBalloons = []; saveState(); renderBalloons(); });
+      document.getElementById("wishForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = document.getElementById("wishAuthor").value.trim(), text = document.getElementById("wishText").value.trim(), sticker = document.getElementById("wishSticker").value;
+        if (!author || !text) return;
+        state.wishes.unshift({ id: "w_" + Date.now(), author, sticker, text });
+        saveState(); renderWishes(); e.target.reset(); burst(35); showToast("Wish pinned!");
+      });
+
+      const modal = document.getElementById("customizeModal");
+      document.getElementById("openCustomizeBtn").addEventListener("click", () => {
+        document.getElementById("inputName").value = state.name;
+        document.getElementById("inputBadge").value = state.badge;
+        document.getElementById("inputNote").value = state.note;
+        modal.classList.remove("hidden"); modal.classList.add("flex");
+      });
+      document.getElementById("closeCustomizeBtn").addEventListener("click", () => { modal.classList.add("hidden"); modal.classList.remove("flex"); });
+      document.getElementById("customizeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.name = document.getElementById("inputName").value.trim() || state.name;
+        state.badge = document.getElementById("inputBadge").value.trim() || state.badge;
+        state.note = document.getElementById("inputNote").value.trim() || state.note;
+        saveState(); renderPersonal(); renderCandles();
+        modal.classList.add("hidden"); modal.classList.remove("flex");
+        showToast("Personalized!");
+      });
+      document.getElementById("resetCustomizeBtn").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState(); renderAll(); modal.classList.add("hidden"); modal.classList.remove("flex");
+      });
+
+      function renderAll() { renderPersonal(); renderCandles(); renderGift(); renderLetter(); renderBalloons(); renderWishes(); }
+      window.addEventListener("DOMContentLoaded", () => { renderAll(); setTimeout(() => burst(35), 400); });
+    })();
+  </script>
+</body>
+</html>
